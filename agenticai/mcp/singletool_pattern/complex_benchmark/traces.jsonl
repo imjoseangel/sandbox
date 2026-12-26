@@ -1,0 +1,45 @@
+{"span": "agent.mcp_connect", "start_ms": 101354864.854, "duration_ms": 58.232, "attributes": {"case": "8 tools (direct)", "tools": 8}}
+{"span": "agent.llm_step", "start_ms": 101354968.404, "duration_ms": 16880.23, "attributes": {"case": "8 tools (direct)", "step": 1}}
+{"span": "agent.tool_call", "start_ms": 101371852.438, "duration_ms": 998.752, "attributes": {"case": "8 tools (direct)", "tool": "validate_locales"}}
+{"span": "agent.llm_step", "start_ms": 101372856.377, "duration_ms": 13510.756, "attributes": {"case": "8 tools (direct)", "step": 2}}
+{"span": "agent.tool_call", "start_ms": 101386377.889, "duration_ms": 52.766, "attributes": {"case": "8 tools (direct)", "tool": "add_users_for_locale"}}
+{"span": "agent.tool_call", "start_ms": 101386381.134, "duration_ms": 50.735, "attributes": {"case": "8 tools (direct)", "tool": "add_users_for_locale"}}
+{"span": "agent.tool_call", "start_ms": 101386382.68, "duration_ms": 49.854, "attributes": {"case": "8 tools (direct)", "tool": "add_users_for_locale"}}
+{"span": "agent.tool_call", "start_ms": 101386386.539, "duration_ms": 50.977, "attributes": {"case": "8 tools (direct)", "tool": "add_users_for_locale"}}
+{"span": "agent.tool_call", "start_ms": 101386434.776, "duration_ms": 21.276, "attributes": {"case": "8 tools (direct)", "tool": "add_users_for_locale"}}
+{"span": "agent.tool_call", "start_ms": 101386436.351, "duration_ms": 21.12, "attributes": {"case": "8 tools (direct)", "tool": "add_users_for_locale"}}
+{"span": "agent.llm_step", "start_ms": 101386464.696, "duration_ms": 18693.106, "attributes": {"case": "8 tools (direct)", "step": 3}}
+{"span": "agent.tool_call", "start_ms": 101405160.606, "duration_ms": 60.709, "attributes": {"case": "8 tools (direct)", "tool": "assign_genders"}}
+{"span": "agent.tool_call", "start_ms": 101405161.842, "duration_ms": 61.122, "attributes": {"case": "8 tools (direct)", "tool": "assign_eye_colors"}}
+{"span": "agent.tool_call", "start_ms": 101405162.876, "duration_ms": 62.872, "attributes": {"case": "8 tools (direct)", "tool": "assign_hair_colors"}}
+{"span": "agent.tool_call", "start_ms": 101405164.124, "duration_ms": 61.836, "attributes": {"case": "8 tools (direct)", "tool": "assign_heights"}}
+{"span": "agent.tool_call", "start_ms": 101405224.314, "duration_ms": 15.211, "attributes": {"case": "8 tools (direct)", "tool": "assign_age_brackets"}}
+{"span": "agent.llm_step", "start_ms": 101405246.388, "duration_ms": 11094.164, "attributes": {"case": "8 tools (direct)", "step": 4}}
+{"span": "agent.tool_call", "start_ms": 101416343.375, "duration_ms": 26.084, "attributes": {"case": "8 tools (direct)", "tool": "get_cohort_summary"}}
+{"span": "agent.llm_step", "start_ms": 101416380.124, "duration_ms": 26927.268, "attributes": {"case": "8 tools (direct)", "step": 5}}
+{"span": "agent.run_total", "start_ms": 101354940.352, "duration_ms": 88373.946, "attributes": {"case": "8 tools (direct)", "status": "ok"}}
+{"span": "agent.mcp_connect", "start_ms": 101443314.83, "duration_ms": 101.026, "attributes": {"case": "1 tool  (best proxy)", "tools": 1}}
+{"span": "agent.llm_step", "start_ms": 101443422.735, "duration_ms": 34067.728, "attributes": {"case": "1 tool  (best proxy)", "step": 1}}
+{"span": "proxy.preflight_validate", "start_ms": 101477517.993, "duration_ms": 0.116, "attributes": {"step_count": 13, "error_count": 0}}
+{"span": "upstream.validate_locales", "start_ms": 101477522.341, "duration_ms": 765.051, "attributes": {"step": 0, "is_error": false}}
+{"span": "upstream.add_users_for_locale", "start_ms": 101478287.51, "duration_ms": 5.209, "attributes": {"step": 1, "is_error": false}}
+{"span": "upstream.add_users_for_locale", "start_ms": 101478292.847, "duration_ms": 3.472, "attributes": {"step": 2, "is_error": false}}
+{"span": "upstream.add_users_for_locale", "start_ms": 101478296.451, "duration_ms": 3.427, "attributes": {"step": 3, "is_error": false}}
+{"span": "upstream.add_users_for_locale", "start_ms": 101478299.999, "duration_ms": 3.037, "attributes": {"step": 4, "is_error": false}}
+{"span": "upstream.add_users_for_locale", "start_ms": 101478303.134, "duration_ms": 3.257, "attributes": {"step": 5, "is_error": false}}
+{"span": "upstream.add_users_for_locale", "start_ms": 101478306.521, "duration_ms": 3.244, "attributes": {"step": 6, "is_error": false}}
+{"span": "upstream.assign_genders", "start_ms": 101478309.863, "duration_ms": 2.399, "attributes": {"step": 7, "is_error": false}}
+{"span": "upstream.assign_eye_colors", "start_ms": 101478312.356, "duration_ms": 2.362, "attributes": {"step": 8, "is_error": false}}
+{"span": "upstream.assign_hair_colors", "start_ms": 101478314.826, "duration_ms": 2.204, "attributes": {"step": 9, "is_error": false}}
+{"span": "upstream.assign_heights", "start_ms": 101478317.112, "duration_ms": 2.332, "attributes": {"step": 10, "is_error": false}}
+{"span": "upstream.assign_age_brackets", "start_ms": 101478319.53, "duration_ms": 2.28, "attributes": {"step": 11, "is_error": false}}
+{"span": "upstream.get_cohort_summary", "start_ms": 101478321.907, "duration_ms": 2.473, "attributes": {"step": 12, "is_error": false}}
+{"span": "proxy.execute_plan", "start_ms": 101477517.972, "duration_ms": 806.498, "attributes": {"status": "ok", "steps": 13, "upstream_calls": 13}}
+{"span": "agent.tool_call", "start_ms": 101477493.695, "duration_ms": 839.351, "attributes": {"case": "1 tool  (best proxy)", "tool": "execute_plan"}}
+{"span": "agent.llm_step", "start_ms": 101478338.022, "duration_ms": 37369.958, "attributes": {"case": "1 tool  (best proxy)", "step": 2}}
+{"span": "agent.run_total", "start_ms": 101443416.452, "duration_ms": 72299.551, "attributes": {"case": "1 tool  (best proxy)", "status": "ok"}}
+{"span": "agent.mcp_connect", "start_ms": 101515716.547, "duration_ms": 44.025, "attributes": {"case": "1 tool  (native)", "tools": 1}}
+{"span": "agent.llm_step", "start_ms": 101515770.606, "duration_ms": 27608.98, "attributes": {"case": "1 tool  (native)", "step": 1}}
+{"span": "agent.tool_call", "start_ms": 101543381.785, "duration_ms": 255.49, "attributes": {"case": "1 tool  (native)", "tool": "build_complex_cohort"}}
+{"span": "agent.llm_step", "start_ms": 101543641.922, "duration_ms": 24784.547, "attributes": {"case": "1 tool  (native)", "step": 2}}
+{"span": "agent.run_total", "start_ms": 101515761.265, "duration_ms": 52669.67, "attributes": {"case": "1 tool  (native)", "status": "ok"}}

@@ -1,0 +1,50 @@
+{
+  "conductor": {
+    "inline_catalog_threshold": 20,
+    "default_cache_ttl_seconds": 30,
+    "trace_file": "traces.jsonl"
+  },
+  "mcpServers": {
+    "chrome-devtools-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ]
+    },
+    "context7": {
+      "serverUrl": "https://mcp.context7.com/mcp"
+    },
+    "github": {
+      "serverUrl": "https://api.githubcopilot.com/mcp/",
+      "auth": {
+        "type": "bearer_env",
+        "env": "GITHUB_PERSONAL_ACCESS_TOKEN"
+      }
+    },
+    "huggingface": {
+      "disabled": false,
+      "serverUrl": "https://huggingface.co/mcp?login",
+      "auth": {
+        "type": "oauth"
+      }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ]
+    },
+    "miro": {
+      "url": "https://mcp.miro.com/",
+      "auth": {
+        "type": "oauth"
+      }
+    },
+    "cohort": {
+      "url": "http://127.0.0.1:8031/mcp",
+      "parallel_safe": false,
+      "cache_ttl_seconds": 0
+    }
+  }
+}

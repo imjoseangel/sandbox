@@ -1,0 +1,9 @@
+{"span": "conductor.discover_upstream", "start_ms": 107912350.578, "duration_ms": 66.629, "attributes": {"upstream": "cohort", "tool_count": 8}}
+{"span": "conductor.discover_upstream", "start_ms": 107912350.371, "duration_ms": 500.598, "attributes": {"upstream": "context7", "tool_count": 2}}
+{"span": "conductor.discover_upstream", "start_ms": 107912342.594, "duration_ms": 1005.05, "attributes": {"upstream": "chrome-devtools-mcp", "tool_count": 38}}
+{"span": "conductor.discover_upstream", "start_ms": 107912350.167, "duration_ms": 1014.151, "attributes": {"upstream": "playwright", "tool_count": 25}}
+{"span": "conductor.discover_upstream", "start_ms": 107912350.516, "duration_ms": 1260.045, "attributes": {"upstream": "github", "tool_count": 33}}
+{"span": "gateway.preflight_validate", "start_ms": 108034794.88, "duration_ms": 0.118, "attributes": {"step_count": 2, "error_count": 0}}
+{"span": "upstream.context7.resolve-library-id", "start_ms": 108034797.201, "duration_ms": 2009.587, "attributes": {"wave": 0, "step": 1, "is_error": false}}
+{"span": "upstream.github.get_latest_release", "start_ms": 108034795.716, "duration_ms": 4215.508, "attributes": {"wave": 0, "step": 0, "is_error": false}}
+{"span": "gateway.execute_plan", "start_ms": 108034794.865, "duration_ms": 4218.071, "attributes": {"status": "ok", "steps": 2, "waves": 1, "upstream_calls": 2}}

@@ -1,0 +1,26 @@
+{"span": "conductor.discover_upstream", "start_ms": 107893867.284, "duration_ms": 59.817, "attributes": {"upstream": "cohort", "tool_count": 8}}
+{"span": "conductor.discover_upstream", "start_ms": 107893858.498, "duration_ms": 598.513, "attributes": {"upstream": "context7", "tool_count": 2}}
+{"span": "conductor.discover_upstream", "start_ms": 107893867.114, "duration_ms": 1410.887, "attributes": {"upstream": "github", "tool_count": 33}}
+{"span": "gateway.preflight_validate", "start_ms": 108145233.679, "duration_ms": 0.158, "attributes": {"step_count": 2, "error_count": 1}}
+{"span": "gateway.preflight_validate", "start_ms": 108157870.057, "duration_ms": 0.124, "attributes": {"step_count": 2, "error_count": 1}}
+{"span": "gateway.preflight_validate", "start_ms": 108163918.883, "duration_ms": 0.099, "attributes": {"step_count": 2, "error_count": 1}}
+{"span": "gateway.preflight_validate", "start_ms": 108181389.657, "duration_ms": 0.094, "attributes": {"step_count": 3, "error_count": 2}}
+{"span": "gateway.preflight_validate", "start_ms": 109116464.701, "duration_ms": 0.553, "attributes": {"step_count": 2, "error_count": 0}}
+{"span": "upstream.github.list_commits", "start_ms": 109116483.131, "duration_ms": 4190.804, "attributes": {"wave": 0, "step": 1, "is_error": false}}
+{"span": "upstream.github.get_latest_release", "start_ms": 109116466.697, "duration_ms": 4377.315, "attributes": {"wave": 0, "step": 0, "is_error": false}}
+{"span": "gateway.execute_plan", "start_ms": 109116464.677, "duration_ms": 4380.447, "attributes": {"status": "ok", "steps": 2, "waves": 1, "upstream_calls": 2}}
+{"span": "gateway.preflight_validate", "start_ms": 109120886.695, "duration_ms": 0.062, "attributes": {"step_count": 2, "error_count": 0}}
+{"span": "gateway.execute_plan", "start_ms": 109120886.682, "duration_ms": 0.579, "attributes": {"status": "ok", "steps": 2, "waves": 1, "upstream_calls": 2}}
+{"span": "gateway.preflight_validate", "start_ms": 109120892.244, "duration_ms": 0.026, "attributes": {"step_count": 2, "error_count": 0}}
+{"span": "gateway.execute_plan", "start_ms": 109120892.235, "duration_ms": 0.486, "attributes": {"status": "ok", "steps": 2, "waves": 1, "upstream_calls": 2}}
+{"span": "gateway.preflight_validate", "start_ms": 109120898.955, "duration_ms": 0.021, "attributes": {"step_count": 2, "error_count": 0}}
+{"span": "gateway.execute_plan", "start_ms": 109120898.945, "duration_ms": 0.679, "attributes": {"status": "ok", "steps": 2, "waves": 1, "upstream_calls": 2}}
+{"span": "gateway.preflight_validate", "start_ms": 109120900.58, "duration_ms": 0.018, "attributes": {"step_count": 2, "error_count": 0}}
+{"span": "gateway.preflight_validate", "start_ms": 109120900.755, "duration_ms": 0.013, "attributes": {"step_count": 2, "error_count": 0}}
+{"span": "gateway.preflight_validate", "start_ms": 109120901.088, "duration_ms": 0.013, "attributes": {"step_count": 2, "error_count": 0}}
+{"span": "gateway.execute_plan", "start_ms": 109120900.57, "duration_ms": 0.681, "attributes": {"status": "ok", "steps": 2, "waves": 1, "upstream_calls": 2}}
+{"span": "gateway.execute_plan", "start_ms": 109120900.747, "duration_ms": 0.935, "attributes": {"status": "ok", "steps": 2, "waves": 1, "upstream_calls": 2}}
+{"span": "gateway.execute_plan", "start_ms": 109120901.079, "duration_ms": 1.689, "attributes": {"status": "ok", "steps": 2, "waves": 1, "upstream_calls": 2}}
+{"span": "gateway.preflight_validate", "start_ms": 109120906.248, "duration_ms": 0.017, "attributes": {"step_count": 2, "error_count": 0}}
+{"span": "upstream.github.get_latest_release", "start_ms": 109120906.459, "duration_ms": 1994.922, "attributes": {"wave": 0, "step": 1, "is_error": true}}
+{"span": "gateway.execute_plan", "start_ms": 109120906.24, "duration_ms": 1996.233, "attributes": {"status": "failed", "failed_step": 1, "completed_calls": 1}}

@@ -1,0 +1,22 @@
+{
+  "conductor": {
+    "inline_catalog_threshold": 50,
+    "default_cache_ttl_seconds": 30,
+    "trace_file": "traces_cloud.jsonl"
+  },
+  "mcpServers": {
+    "context7": {
+      "serverUrl": "https://mcp.context7.com/mcp"
+    },
+    "github": {
+      "serverUrl": "https://api.githubcopilot.com/mcp/",
+      "auth": {
+        "type": "bearer_env",
+        "env": "GITHUB_PERSONAL_ACCESS_TOKEN"
+      }
+    },
+    "miro": {
+      "url": "https://mcp.miro.com/"
+    }
+  }
+}

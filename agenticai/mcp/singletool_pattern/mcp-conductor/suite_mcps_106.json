@@ -1,0 +1,41 @@
+{
+  "conductor": {
+    "inline_catalog_threshold": 50,
+    "default_cache_ttl_seconds": 30,
+    "discovery_timeout_seconds": 30,
+    "trace_file": "traces_suite_106.jsonl"
+  },
+  "mcpServers": {
+    "chrome-devtools-mcp": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"],
+      "parallel_safe": false,
+      "cache_ttl_seconds": 0
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "parallel_safe": false,
+      "cache_ttl_seconds": 0
+    },
+    "context7": {
+      "serverUrl": "https://mcp.context7.com/mcp",
+      "parallel_safe": true,
+      "cache_ttl_seconds": 60
+    },
+    "github": {
+      "serverUrl": "https://api.githubcopilot.com/mcp/",
+      "auth": {
+        "type": "bearer_env",
+        "env": "GITHUB_PERSONAL_ACCESS_TOKEN"
+      },
+      "parallel_safe": true,
+      "cache_ttl_seconds": 30
+    },
+    "cohort": {
+      "url": "http://127.0.0.1:8031/mcp",
+      "parallel_safe": false,
+      "cache_ttl_seconds": 0
+    }
+  }
+}

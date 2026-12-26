@@ -1,0 +1,104 @@
+{"span": "conductor.discover_upstream", "start_ms": 105989824.224, "duration_ms": 475.028, "attributes": {"upstream": "context7", "tool_count": 2}}
+{"span": "conductor.discover_upstream", "start_ms": 105989831.582, "duration_ms": 1256.648, "attributes": {"upstream": "github", "tool_count": 33}}
+{"span": "gateway.preflight_validate", "start_ms": 106111797.934, "duration_ms": 0.133, "attributes": {"step_count": 5, "error_count": 1}}
+{"span": "gateway.preflight_validate", "start_ms": 106120260.24, "duration_ms": 0.047, "attributes": {"step_count": 3, "error_count": 0}}
+{"span": "upstream.github.list_pull_requests", "start_ms": 106120261.298, "duration_ms": 1785.061, "attributes": {"wave": 0, "step": 2, "is_error": true}}
+{"span": "upstream.github.get_latest_release", "start_ms": 106120260.712, "duration_ms": 1787.211, "attributes": {"wave": 0, "step": 0, "is_error": true}}
+{"span": "upstream.github.list_commits", "start_ms": 106120261.272, "duration_ms": 1812.116, "attributes": {"wave": 0, "step": 1, "is_error": true}}
+{"span": "gateway.execute_plan", "start_ms": 106120260.232, "duration_ms": 1813.907, "attributes": {"status": "failed", "failed_step": 0, "completed_calls": 0}}
+{"span": "gateway.preflight_validate", "start_ms": 106128536.958, "duration_ms": 0.087, "attributes": {"step_count": 3, "error_count": 0}}
+{"span": "upstream.github.list_pull_requests", "start_ms": 106128537.817, "duration_ms": 1356.599, "attributes": {"wave": 0, "step": 2, "is_error": true}}
+{"span": "upstream.github.get_latest_release", "start_ms": 106128537.611, "duration_ms": 1377.427, "attributes": {"wave": 0, "step": 0, "is_error": true}}
+{"span": "upstream.github.list_commits", "start_ms": 106128537.78, "duration_ms": 1384.859, "attributes": {"wave": 0, "step": 1, "is_error": true}}
+{"span": "gateway.execute_plan", "start_ms": 106128536.942, "duration_ms": 1386.434, "attributes": {"status": "failed", "failed_step": 0, "completed_calls": 0}}
+{"span": "gateway.preflight_validate", "start_ms": 106134484.815, "duration_ms": 0.021, "attributes": {"step_count": 1, "error_count": 0}}
+{"span": "upstream.github.get_latest_release", "start_ms": 106134485.15, "duration_ms": 1069.715, "attributes": {"wave": 0, "step": 0, "is_error": true}}
+{"span": "gateway.execute_plan", "start_ms": 106134484.808, "duration_ms": 1070.717, "attributes": {"status": "failed", "failed_step": 0, "completed_calls": 0}}
+{"span": "gateway.preflight_validate", "start_ms": 106142316.629, "duration_ms": 0.015, "attributes": {"step_count": 1, "error_count": 0}}
+{"span": "upstream.github.get_latest_release", "start_ms": 106142316.896, "duration_ms": 1358.319, "attributes": {"wave": 0, "step": 0, "is_error": true}}
+{"span": "gateway.execute_plan", "start_ms": 106142316.623, "duration_ms": 1359.321, "attributes": {"status": "failed", "failed_step": 0, "completed_calls": 0}}
+{"span": "gateway.preflight_validate", "start_ms": 106153158.885, "duration_ms": 0.024, "attributes": {"step_count": 1, "error_count": 0}}
+{"span": "upstream.context7.resolve-library-id", "start_ms": 106153159.174, "duration_ms": 2154.34, "attributes": {"wave": 0, "step": 0, "is_error": false}}
+{"span": "gateway.execute_plan", "start_ms": 106153158.875, "duration_ms": 2155.086, "attributes": {"status": "ok", "steps": 1, "waves": 1, "upstream_calls": 1}}
+{"span": "gateway.preflight_validate", "start_ms": 106164250.637, "duration_ms": 0.038, "attributes": {"step_count": 1, "error_count": 0}}
+{"span": "upstream.github.get_latest_release", "start_ms": 106164250.925, "duration_ms": 1331.968, "attributes": {"wave": 0, "step": 0, "is_error": true}}
+{"span": "gateway.execute_plan", "start_ms": 106164250.631, "duration_ms": 1332.874, "attributes": {"status": "failed", "failed_step": 0, "completed_calls": 0}}
+{"span": "gateway.preflight_validate", "start_ms": 106172267.397, "duration_ms": 0.066, "attributes": {"step_count": 2, "error_count": 2}}
+{"span": "gateway.preflight_validate", "start_ms": 106179114.956, "duration_ms": 0.067, "attributes": {"step_count": 2, "error_count": 0}}
+{"span": "upstream.github.list_pull_requests", "start_ms": 106179115.452, "duration_ms": 1353.32, "attributes": {"wave": 0, "step": 1, "is_error": true}}
+{"span": "upstream.github.list_commits", "start_ms": 106179115.308, "duration_ms": 1354.189, "attributes": {"wave": 0, "step": 0, "is_error": true}}
+{"span": "gateway.execute_plan", "start_ms": 106179114.95, "duration_ms": 1354.803, "attributes": {"status": "failed", "failed_step": 0, "completed_calls": 0}}
+{"span": "gateway.preflight_validate", "start_ms": 106190906.187, "duration_ms": 0.037, "attributes": {"step_count": 1, "error_count": 0}}
+{"span": "upstream.github.get_latest_release", "start_ms": 106190906.495, "duration_ms": 1331.001, "attributes": {"wave": 0, "step": 0, "is_error": true}}
+{"span": "gateway.execute_plan", "start_ms": 106190906.179, "duration_ms": 1332.935, "attributes": {"status": "failed", "failed_step": 0, "completed_calls": 0}}
+{"span": "gateway.preflight_validate", "start_ms": 106200555.835, "duration_ms": 0.047, "attributes": {"step_count": 2, "error_count": 0}}
+{"span": "upstream.github.search_commits", "start_ms": 106200556.186, "duration_ms": 622.127, "attributes": {"wave": 0, "step": 0, "is_error": true}}
+{"span": "upstream.github.search_pull_requests", "start_ms": 106200556.26, "duration_ms": 654.533, "attributes": {"wave": 0, "step": 1, "is_error": true}}
+{"span": "gateway.execute_plan", "start_ms": 106200555.829, "duration_ms": 655.823, "attributes": {"status": "failed", "failed_step": 0, "completed_calls": 0}}
+{"span": "gateway.preflight_validate", "start_ms": 106208466.02, "duration_ms": 0.029, "attributes": {"step_count": 1, "error_count": 0}}
+{"span": "upstream.github.get_latest_release", "start_ms": 106208466.327, "duration_ms": 1331.256, "attributes": {"wave": 0, "step": 0, "is_error": true}}
+{"span": "gateway.execute_plan", "start_ms": 106208466.014, "duration_ms": 1332.359, "attributes": {"status": "failed", "failed_step": 0, "completed_calls": 0}}
+{"span": "gateway.preflight_validate", "start_ms": 106215042.685, "duration_ms": 0.015, "attributes": {"step_count": 1, "error_count": 0}}
+{"span": "upstream.context7.query-docs", "start_ms": 106215042.939, "duration_ms": 779.995, "attributes": {"wave": 0, "step": 0, "is_error": false}}
+{"span": "gateway.execute_plan", "start_ms": 106215042.679, "duration_ms": 781.15, "attributes": {"status": "ok", "steps": 1, "waves": 1, "upstream_calls": 1}}
+{"span": "gateway.preflight_validate", "start_ms": 106228229.652, "duration_ms": 0.04, "attributes": {"step_count": 1, "error_count": 0}}
+{"span": "upstream.github.get_latest_release", "start_ms": 106228230.029, "duration_ms": 1383.316, "attributes": {"wave": 0, "step": 0, "is_error": true}}
+{"span": "gateway.execute_plan", "start_ms": 106228229.645, "duration_ms": 1384.455, "attributes": {"status": "failed", "failed_step": 0, "completed_calls": 0}}
+{"span": "gateway.preflight_validate", "start_ms": 106242047.277, "duration_ms": 0.635, "attributes": {"step_count": 1, "error_count": 0}}
+{"span": "upstream.github.get_latest_release", "start_ms": 106242048.227, "duration_ms": 1332.799, "attributes": {"wave": 0, "step": 0, "is_error": true}}
+{"span": "gateway.execute_plan", "start_ms": 106242047.266, "duration_ms": 1334.503, "attributes": {"status": "failed", "failed_step": 0, "completed_calls": 0}}
+{"span": "gateway.preflight_validate", "start_ms": 106253450.969, "duration_ms": 0.014, "attributes": {"step_count": 1, "error_count": 0}}
+{"span": "upstream.github.get_latest_release", "start_ms": 106253451.248, "duration_ms": 1323.676, "attributes": {"wave": 0, "step": 0, "is_error": true}}
+{"span": "gateway.execute_plan", "start_ms": 106253450.963, "duration_ms": 1324.694, "attributes": {"status": "failed", "failed_step": 0, "completed_calls": 0}}
+{"span": "conductor.discover_upstream", "start_ms": 106588090.229, "duration_ms": 505.265, "attributes": {"upstream": "context7", "tool_count": 2}}
+{"span": "conductor.discover_upstream", "start_ms": 106588098.255, "duration_ms": 1275.996, "attributes": {"upstream": "github", "tool_count": 33}}
+{"span": "gateway.preflight_validate", "start_ms": 106668448.207, "duration_ms": 0.24, "attributes": {"step_count": 5, "error_count": 1}}
+{"span": "gateway.preflight_validate", "start_ms": 106676792.256, "duration_ms": 0.099, "attributes": {"step_count": 3, "error_count": 0}}
+{"span": "upstream.github.get_latest_release", "start_ms": 106676792.902, "duration_ms": 4170.323, "attributes": {"wave": 0, "step": 0, "is_error": false}}
+{"span": "upstream.github.list_commits", "start_ms": 106676794.259, "duration_ms": 4189.913, "attributes": {"wave": 0, "step": 1, "is_error": false}}
+{"span": "upstream.github.list_pull_requests", "start_ms": 106676794.299, "duration_ms": 4217.747, "attributes": {"wave": 0, "step": 2, "is_error": false}}
+{"span": "gateway.execute_plan", "start_ms": 106676792.244, "duration_ms": 4221.39, "attributes": {"status": "ok", "steps": 3, "waves": 1, "upstream_calls": 3}}
+{"span": "gateway.preflight_validate", "start_ms": 106706776.026, "duration_ms": 0.068, "attributes": {"step_count": 1, "error_count": 0}}
+{"span": "upstream.context7.resolve-library-id", "start_ms": 106706776.882, "duration_ms": 1968.609, "attributes": {"wave": 0, "step": 0, "is_error": false}}
+{"span": "gateway.execute_plan", "start_ms": 106706776.012, "duration_ms": 1970.707, "attributes": {"status": "ok", "steps": 1, "waves": 1, "upstream_calls": 1}}
+{"span": "gateway.preflight_validate", "start_ms": 106714968.245, "duration_ms": 0.041, "attributes": {"step_count": 1, "error_count": 0}}
+{"span": "upstream.context7.query-docs", "start_ms": 106714968.663, "duration_ms": 872.388, "attributes": {"wave": 0, "step": 0, "is_error": false}}
+{"span": "gateway.execute_plan", "start_ms": 106714968.203, "duration_ms": 873.146, "attributes": {"status": "ok", "steps": 1, "waves": 1, "upstream_calls": 1}}
+{"span": "conductor.discover_upstream", "start_ms": 106916472.87, "duration_ms": 509.323, "attributes": {"upstream": "context7", "tool_count": 2}}
+{"span": "conductor.discover_upstream", "start_ms": 106916480.181, "duration_ms": 1321.5, "attributes": {"upstream": "github", "tool_count": 33}}
+{"span": "gateway.preflight_validate", "start_ms": 107095239.489, "duration_ms": 0.158, "attributes": {"step_count": 5, "error_count": 1}}
+{"span": "gateway.preflight_validate", "start_ms": 107103668.389, "duration_ms": 0.063, "attributes": {"step_count": 3, "error_count": 0}}
+{"span": "upstream.github.list_pull_requests", "start_ms": 107103669.412, "duration_ms": 4108.407, "attributes": {"wave": 0, "step": 2, "is_error": false}}
+{"span": "upstream.github.get_latest_release", "start_ms": 107103668.789, "duration_ms": 4110.749, "attributes": {"wave": 0, "step": 0, "is_error": false}}
+{"span": "upstream.github.list_commits", "start_ms": 107103669.384, "duration_ms": 4111.824, "attributes": {"wave": 0, "step": 1, "is_error": false}}
+{"span": "gateway.execute_plan", "start_ms": 107103668.381, "duration_ms": 4113.133, "attributes": {"status": "ok", "steps": 3, "waves": 1, "upstream_calls": 3}}
+{"span": "gateway.preflight_validate", "start_ms": 107133278.971, "duration_ms": 0.022, "attributes": {"step_count": 1, "error_count": 0}}
+{"span": "upstream.context7.resolve-library-id", "start_ms": 107133279.63, "duration_ms": 2120.464, "attributes": {"wave": 0, "step": 0, "is_error": false}}
+{"span": "gateway.execute_plan", "start_ms": 107133278.953, "duration_ms": 2122.984, "attributes": {"status": "ok", "steps": 1, "waves": 1, "upstream_calls": 1}}
+{"span": "gateway.preflight_validate", "start_ms": 107141443.335, "duration_ms": 0.015, "attributes": {"step_count": 1, "error_count": 0}}
+{"span": "upstream.context7.query-docs", "start_ms": 107141443.583, "duration_ms": 695.67, "attributes": {"wave": 0, "step": 0, "is_error": false}}
+{"span": "gateway.execute_plan", "start_ms": 107141443.329, "duration_ms": 697.043, "attributes": {"status": "ok", "steps": 1, "waves": 1, "upstream_calls": 1}}
+{"span": "conductor.discover_upstream", "start_ms": 107335339.002, "duration_ms": 510.176, "attributes": {"upstream": "context7", "tool_count": 2}}
+{"span": "conductor.discover_upstream", "start_ms": 107335346.646, "duration_ms": 1346.6, "attributes": {"upstream": "github", "tool_count": 33}}
+{"span": "gateway.preflight_validate", "start_ms": 107454341.204, "duration_ms": 0.214, "attributes": {"step_count": 5, "error_count": 0}}
+{"span": "upstream.context7.query-docs", "start_ms": 107454343.123, "duration_ms": 796.797, "attributes": {"wave": 0, "step": 4, "is_error": true}}
+{"span": "upstream.context7.resolve-library-id", "start_ms": 107454343.013, "duration_ms": 1946.097, "attributes": {"wave": 0, "step": 3, "is_error": false}}
+{"span": "upstream.github.list_commits", "start_ms": 107454342.968, "duration_ms": 4012.913, "attributes": {"wave": 0, "step": 1, "is_error": false}}
+{"span": "upstream.github.list_pull_requests", "start_ms": 107454342.998, "duration_ms": 4152.335, "attributes": {"wave": 0, "step": 2, "is_error": false}}
+{"span": "upstream.github.get_latest_release", "start_ms": 107454342.227, "duration_ms": 4201.435, "attributes": {"wave": 0, "step": 0, "is_error": false}}
+{"span": "gateway.execute_plan", "start_ms": 107454341.188, "duration_ms": 4203.735, "attributes": {"status": "failed", "failed_step": 4, "completed_calls": 4}}
+{"span": "gateway.preflight_validate", "start_ms": 107466679.502, "duration_ms": 0.025, "attributes": {"step_count": 2, "error_count": 0}}
+{"span": "upstream.context7.query-docs", "start_ms": 107466679.906, "duration_ms": 685.302, "attributes": {"wave": 0, "step": 1, "is_error": false}}
+{"span": "gateway.execute_plan", "start_ms": 107466679.493, "duration_ms": 686.895, "attributes": {"status": "ok", "steps": 2, "waves": 1, "upstream_calls": 2}}
+{"span": "conductor.discover_upstream", "start_ms": 107517507.438, "duration_ms": 518.147, "attributes": {"upstream": "context7", "tool_count": 2}}
+{"span": "conductor.discover_upstream", "start_ms": 107517515.022, "duration_ms": 1316.612, "attributes": {"upstream": "github", "tool_count": 33}}
+{"span": "gateway.preflight_validate", "start_ms": 107631472.363, "duration_ms": 0.137, "attributes": {"step_count": 5, "error_count": 0}}
+{"span": "upstream.context7.query-docs", "start_ms": 107631476.65, "duration_ms": 801.329, "attributes": {"wave": 0, "step": 4, "is_error": true}}
+{"span": "upstream.context7.resolve-library-id", "start_ms": 107631476.537, "duration_ms": 1952.306, "attributes": {"wave": 0, "step": 3, "is_error": false}}
+{"span": "upstream.github.list_commits", "start_ms": 107631476.478, "duration_ms": 4112.217, "attributes": {"wave": 0, "step": 1, "is_error": false}}
+{"span": "upstream.github.get_latest_release", "start_ms": 107631474.415, "duration_ms": 4140.507, "attributes": {"wave": 0, "step": 0, "is_error": false}}
+{"span": "upstream.github.list_pull_requests", "start_ms": 107631476.521, "duration_ms": 4252.399, "attributes": {"wave": 0, "step": 2, "is_error": false}}
+{"span": "gateway.execute_plan", "start_ms": 107631472.331, "duration_ms": 4262.181, "attributes": {"status": "failed", "failed_step": 4, "completed_calls": 4}}
+{"span": "gateway.preflight_validate", "start_ms": 107655785.654, "duration_ms": 0.089, "attributes": {"step_count": 1, "error_count": 0}}
+{"span": "upstream.context7.query-docs", "start_ms": 107655786.731, "duration_ms": 596.031, "attributes": {"wave": 0, "step": 0, "is_error": false}}
+{"span": "gateway.execute_plan", "start_ms": 107655785.628, "duration_ms": 598.486, "attributes": {"status": "ok", "steps": 1, "waves": 1, "upstream_calls": 1}}
