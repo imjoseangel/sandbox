@@ -1,0 +1,27 @@
+name: Build Image & Deploy to DEV
+{% raw %}
+run-name: ${{ github.actor }} is building image & deploying to DEV
+{% endraw %}
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Dockerfile'
+      - 'app/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  id-token: write
+  contents: write
+
+jobs:
+  deploy-dev:
+    uses: your-org/.github/.github/workflows/deploy-dev.yaml@v1
+    secrets: inherit
+    with:
+      BOUNDED_CONTEXT: mcp-services

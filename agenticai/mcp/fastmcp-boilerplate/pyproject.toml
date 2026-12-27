@@ -1,0 +1,28 @@
+[project]
+name = "fastmcp-boilerplate"
+version = "1.0"
+description = "Boilerplate to generate FastMCP 4 servers"
+authors = [
+  {name = "Platform Team", email = "platform@example.com"},
+]
+maintainers = [
+  {name = "Platform Team", email = "platform@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "cookiecutter>=2.7.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "ruff>=0.15.5",
+    "ty>=0.0.21",
+]
+
+[tool.ruff]
+line-length = 79
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

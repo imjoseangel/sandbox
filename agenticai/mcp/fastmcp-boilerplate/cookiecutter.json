@@ -1,0 +1,22 @@
+{
+  "project_name": "Generic Server",
+  "organization": "myorg",
+  "project_slug": "{{ cookiecutter.organization.lower()|replace(' ', '')|replace('_', '')|replace('.', '')|trim() }}-mcp-{{ cookiecutter.project_name.lower()|replace(' ', '-')|replace('_', '-')|replace('.', '-')|trim() }}",
+  "project_description": "MCP server to provide a good starting point for developing customised solutions",
+  "project_version": "1.0",
+  "author": "Platform Team",
+  "owner": "group:default/platform-team",
+  "license": [
+    "Apache Software License 2.0",
+    "MIT",
+    "BSD"
+  ],
+  "use_github_actions": [
+    "y",
+    "n"
+  ],
+  "use_authentication": [
+    "n",
+    "y"
+  ]
+}

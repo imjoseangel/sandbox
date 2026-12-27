@@ -1,0 +1,120 @@
+repos:
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v6.0.0
+  hooks:
+    - id: trailing-whitespace
+      exclude: ^{{cookiecutter\.project_slug}}/
+    - id: end-of-file-fixer
+      exclude: ^{{cookiecutter\.project_slug}}/
+    - id: check-yaml
+      exclude: ^{{cookiecutter\.project_slug}}/
+    - id: check-added-large-files
+      exclude: ^{{cookiecutter\.project_slug}}/
+
+- repo: local
+  hooks:
+    - id: sorter
+      name: Sort checker
+      language: python
+      types: [python]
+      files: ^hooks/
+      entry: uv run ruff check --select I --fix hooks
+
+- repo: local
+  hooks:
+    - id: formatter
+      name: Format checker
+      language: python
+      types: [python]
+      files: ^hooks/
+      entry: uv run ruff format hooks
+
+- repo: local
+  hooks:
+    - id: linter
+      name: Lint checker
+      language: python
+      types: [python]
+      files: ^hooks/
+      entry: uv run ruff check --fix hooks
+
+- repo: local
+  hooks:
+    - id: type_checker
+      name: Static type checker
+      language: python
+      types: [python]
+      files: ^hooks/
+      entry: uv run ty check hooks
+
+- repo: local
+  hooks:
+    - id: pytest
+      name: pytest
+      language: python
+      types: [python]
+      pass_filenames: false
+      always_run: true
+      entry: uv run pytest tests
+
+- repo: local
+  hooks:
+    - id: template-generate
+      name: Generate Template
+      language: system
+      pass_filenames: false
+      entry: bash -c 'rm -rf build/template-test && uv run cookiecutter --no-input . --output-dir build/template-test'
+      files: ^{{cookiecutter\.project_slug}}/
+
+- repo: local
+  hooks:
+    - id: template-sort
+      name: Template Sort Check
+      language: system
+      pass_filenames: false
+      entry: bash -c 'cd build/template-test/*/ && uv run ruff check --select I app'
+      files: ^{{cookiecutter\.project_slug}}/
+
+- repo: local
+  hooks:
+    - id: template-format
+      name: Template Format Check
+      language: system
+      pass_filenames: false
+      entry: bash -c 'cd build/template-test/*/ && uv run ruff format app'
+      files: ^{{cookiecutter\.project_slug}}/
+
+- repo: local
+  hooks:
+    - id: template-lint
+      name: Template Lint Check
+      language: system
+      pass_filenames: false
+      entry: bash -c 'cd build/template-test/*/ && uv run ruff check app'
+      files: ^{{cookiecutter\.project_slug}}/
+
+- repo: local
+  hooks:
+    - id: template-typecheck
+      name: Template Type Check
+      language: system
+      pass_filenames: false
+      entry: bash -c 'cd build/template-test/*/ && uv run ty check app'
+      files: ^{{cookiecutter\.project_slug}}/
+
+- repo: local
+  hooks:
+    - id: template-test
+      name: Template Tests
+      language: system
+      pass_filenames: false
+      entry: bash -c 'cd build/template-test/*/ && uv run pytest'
+      files: ^{{cookiecutter\.project_slug}}/
+
+- repo: local
+  hooks:
+    - id: template-clean
+      name: Template Clean
+      language: system
+      entry: bash -c 'rm -fr build'
+

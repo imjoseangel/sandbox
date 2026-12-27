@@ -1,0 +1,48 @@
+name: Code Quality Check
+{% raw %}
+run-name: ${{ github.actor }} is checking code quality
+on:
+  push:
+    branches:
+      - '*'
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  code-quality:
+    name: Lint, Typecheck & Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Install uv and dependencies
+        run: |
+          pip install uv
+          uv sync
+
+      - name: Ruff import & lint check
+        run: |
+          uv run ruff check --select I app tests
+          uv run ruff check app tests
+
+      - name: Ruff format check
+        run: uv run ruff format --check app tests
+
+      - name: Static type check
+        run: uv run ty check app tests
+
+      - name: Run tests
+        env:
+          FASTMCP_MCP_CAMELCASE_COMPAT: "false"
+        run: uv run pytest
+{% endraw %}

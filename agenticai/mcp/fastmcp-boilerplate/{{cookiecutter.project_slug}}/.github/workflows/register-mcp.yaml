@@ -1,0 +1,235 @@
+name: Register MCP to Contextforge
+{% raw %}
+run-name: ${{ github.actor }} is registering an MCP in ContextForge
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  CONTEXTFORGE_BASE_URL: https://gateway-dev.mcp.example.com
+  ARGOCD_URL: https://argocd.example.com
+  DEPLOY_ENV: dev
+  SERVER_NAME: ${{ github.event.repository.name }}
+  VS_NAME: ${{ github.event.repository.name }}-vs
+  # curl auto-reads this env var as the CA bundle for TLS verification
+  CURL_CA_BUNDLE: ${{ github.workspace }}/internal-ca.pem
+
+jobs:
+  register:
+    name: Upsert MCP + Virtual Server
+    runs-on: gh-hosted-linux-small
+    timeout-minutes: 10
+    env:
+      CONTEXTFORGE_DEV_TOKEN: ${{ secrets.CONTEXTFORGE_DEV_TOKEN }}
+    steps:
+      # Write your internal CA bundle to a file curl will use via CURL_CA_BUNDLE.
+      - name: Write internal CA bundle
+        env:
+          INTERNAL_CA_CERTIFICATE: ${{ secrets.INTERNAL_CA_CERTIFICATE }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$INTERNAL_CA_CERTIFICATE" > "$CURL_CA_BUNDLE"
+          echo "Internal CA bundle written to $CURL_CA_BUNDLE"
+
+      # Wait for the deploy-dev workflow to finish
+      - name: Wait for deploy-dev workflow to finish
+        uses: your-org/.github/.github/actions/wait-for-workflow@v1
+        env:
+          GH_REPO: ${{ github.repository }}
+        with:
+          workflow_file: deploy-dev.yaml
+          workflow_name: Build Image & Deploy to DEV
+
+      # Wait for the ArgoCD application to be fully synced and healthy before registering in ContextForge
+      - name: Wait for ArgoCD app to be healthy
+        env:
+          ARGO_TOKEN: ${{ secrets.ARGO_TOKEN }}
+          APP_NAME: ${{ github.event.repository.name }}-${{ env.DEPLOY_ENV }}
+        run: |
+          set -euo pipefail
+
+          MAX_ATTEMPTS=60
+          for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
+            # TODO: drop --insecure once INTERNAL_CA_CERTIFICATE covers your ArgoCD host.
+            RESP=$(curl --silent --show-error --insecure --max-time 10 \
+                --header "Authorization: Bearer ${ARGO_TOKEN}" \
+                "${ARGOCD_URL}/api/v1/applications/${APP_NAME}" \
+                || echo '{}')
+
+            STATUS=$(jq --raw-output \
+                '"\(.status.health.status // "?") \(.status.sync.status // "?")"' \
+                <<<"$RESP")
+
+            echo "$(date -u +%H:%M:%S) [$attempt/$MAX_ATTEMPTS] app=$APP_NAME $STATUS"
+
+            if [ "$STATUS" = "Healthy Synced" ]; then
+              echo "ArgoCD app '$APP_NAME' is healthy and synced"
+              exit 0
+            fi
+
+            sleep 5
+          done
+
+          echo "Timed out waiting for ArgoCD app '$APP_NAME' to become Healthy Synced" >&2
+          exit 1
+
+      # fail fast with a clear message if the gateway is unreachable or auth is broken so downstream steps don't send confusing errors
+      - name: Probe ContextForge connectivity
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --fail --output /dev/null --max-time 10 \
+              "${CONTEXTFORGE_BASE_URL}/gateways" \
+              --header "Authorization: Bearer ${CONTEXTFORGE_DEV_TOKEN}"
+          echo "ContextForge reachable and authenticated"
+
+      # Build the in-cluster Kubernetes service URL for this repo.
+      - name: Compute endpoint URL
+        id: endpoint
+        run: |
+          set -euo pipefail
+          URL="http://${{ github.event.repository.name }}.mcp-services.svc.cluster.local/mcp"
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "Endpoint URL: $URL"
+
+      # Check if a gateway with this name already exists in ContextForge. Outputs the id if found, empty otherwise
+      - name: Look up existing MCP server
+        id: find_server
+        run: |
+          set -euo pipefail
+          ID=$(curl --silent --show-error --fail-with-body "${CONTEXTFORGE_BASE_URL}/gateways" \
+              --header "Authorization: Bearer ${CONTEXTFORGE_DEV_TOKEN}" \
+              | jq --raw-output --arg n "$SERVER_NAME" 'map(select(.name == $n)) | .[0].id // empty')
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          echo "Found gateway id: '${ID:-<none>}'"
+
+      # Create the MCP server when no existing record was found
+      - name: Create MCP server
+        if: steps.find_server.outputs.id == ''
+        id: create_server
+        env:
+          ENDPOINT_URL: ${{ steps.endpoint.outputs.url }}
+        run: |
+          set -euo pipefail
+          BODY=$(jq --null-input \
+              --arg name "$SERVER_NAME" \
+              --arg url "$ENDPOINT_URL" \
+              '{name: $name, url: $url, transport: "STREAMABLEHTTP"}')
+          ID=$(curl --silent --show-error --fail-with-body --request POST "${CONTEXTFORGE_BASE_URL}/gateways/" \
+              --header "Authorization: Bearer ${CONTEXTFORGE_DEV_TOKEN}" \
+              --header "Content-Type: application/json" \
+              --data "$BODY" \
+              | jq --raw-output '.id')
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          echo "Created gateway id: $ID"
+
+      # Update the endpoint URL on the existing MCP server
+      - name: Update MCP server
+        if: steps.find_server.outputs.id != ''
+        env:
+          GATEWAY_ID: ${{ steps.find_server.outputs.id }}
+          ENDPOINT_URL: ${{ steps.endpoint.outputs.url }}
+        run: |
+          set -euo pipefail
+          BODY=$(jq --null-input --arg url "$ENDPOINT_URL" '{url: $url}')
+          curl --silent --show-error --fail-with-body --request PUT "${CONTEXTFORGE_BASE_URL}/gateways/${GATEWAY_ID}" \
+              --header "Authorization: Bearer ${CONTEXTFORGE_DEV_TOKEN}" \
+              --header "Content-Type: application/json" \
+              --data "$BODY" > /dev/null
+          echo "Updated gateway id: $GATEWAY_ID (url=$ENDPOINT_URL)"
+
+      # Get the MCP server ID once it is registered to reuse it down the line
+      - name: Resolve final MCP server ID
+        id: gateway
+        run: |
+          set -euo pipefail
+          ID="${{ steps.find_server.outputs.id || steps.create_server.outputs.id }}"
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          echo "Gateway ID: $ID"
+
+      # Wait for ContextForge to finish re-indexing tools from the gateway after the update,
+      # then fetch all tool IDs -- needed to wire up the virtual server.
+      - name: Look up gateway tools
+        id: find_tools
+        env:
+          GATEWAY_ID: ${{ steps.gateway.outputs.id }}
+        run: |
+          set -euo pipefail
+
+          # Poll until the gateway reports reachable=true, meaning re-indexing is complete
+          MAX_ATTEMPTS=36
+          REACHABLE="false"
+          for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
+            REACHABLE=$(curl --silent --show-error --fail-with-body "${CONTEXTFORGE_BASE_URL}/gateways/${GATEWAY_ID}" \
+                --header "Authorization: Bearer ${CONTEXTFORGE_DEV_TOKEN}" \
+                | jq --raw-output '.reachable')
+            echo "[$attempt/$MAX_ATTEMPTS] Gateway reachable: $REACHABLE"
+            [ "$REACHABLE" = "true" ] && break
+            sleep 5
+          done
+
+          if [ "$REACHABLE" != "true" ]; then
+            echo "Timed out waiting for gateway '${GATEWAY_ID}' to become reachable" >&2
+            exit 1
+          fi
+
+          IDS=$(curl --silent --show-error --fail-with-body "${CONTEXTFORGE_BASE_URL}/tools?gateway_id=${GATEWAY_ID}&limit=0" \
+              --header "Authorization: Bearer ${CONTEXTFORGE_DEV_TOKEN}" \
+              | jq --raw-output '[.[].id] | join(",")')
+          echo "ids=$IDS" >> "$GITHUB_OUTPUT"
+          echo "Found tool ids: '${IDS:-<none>}'"
+
+      # Check if a virtual server with this name already exists. Outputs the id if found, empty otherwise
+      - name: Look up existing virtual server
+        id: find_vs
+        run: |
+          set -euo pipefail
+          ID=$(curl --silent --show-error --fail-with-body "${CONTEXTFORGE_BASE_URL}/servers" \
+              --header "Authorization: Bearer ${CONTEXTFORGE_DEV_TOKEN}" \
+              | jq --raw-output --arg n "$VS_NAME" 'map(select(.name == $n)) | .[0].id // empty')
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          echo "Found virtual server id: '${ID:-<none>}'"
+
+      # Create the virtual server with the MCP tool attached
+      - name: Create virtual server
+        if: steps.find_vs.outputs.id == ''
+        id: create_vs
+        env:
+          TOOL_IDS: ${{ steps.find_tools.outputs.ids }}
+        run: |
+          set -euo pipefail
+          BODY=$(jq --null-input \
+              --arg name "$VS_NAME" \
+              --argjson tools "$(echo "$TOOL_IDS" | jq -R 'split(",") | map(select(length > 0))')" \
+              '{server: {name: $name, associated_tools: $tools, visibility: "public"}}')
+          ID=$(curl --silent --show-error --fail-with-body --request POST "${CONTEXTFORGE_BASE_URL}/servers" \
+              --header "Authorization: Bearer ${CONTEXTFORGE_DEV_TOKEN}" \
+              --header "Content-Type: application/json" \
+              --data "$BODY" \
+              | jq --raw-output '.id')
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          echo "Created virtual server '$VS_NAME' id: $ID"
+
+      # Update the associated tools on the existing virtual server (partial update)
+      - name: Update virtual server
+        if: steps.find_vs.outputs.id != ''
+        env:
+          VS_ID: ${{ steps.find_vs.outputs.id }}
+          TOOL_IDS: ${{ steps.find_tools.outputs.ids }}
+        run: |
+          set -euo pipefail
+          BODY=$(jq --null-input \
+              --argjson tools "$(echo "$TOOL_IDS" | jq -R 'split(",") | map(select(length > 0))')" \
+              '{associatedTools: $tools}')
+          curl --silent --show-error --fail-with-body --request PUT "${CONTEXTFORGE_BASE_URL}/servers/${VS_ID}" \
+              --header "Authorization: Bearer ${CONTEXTFORGE_DEV_TOKEN}" \
+              --header "Content-Type: application/json" \
+              --data "$BODY" > /dev/null
+          echo "Updated virtual server id: $VS_ID"
+
+{% endraw %}

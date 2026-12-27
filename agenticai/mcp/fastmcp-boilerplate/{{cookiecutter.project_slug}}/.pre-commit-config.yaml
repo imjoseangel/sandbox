@@ -1,0 +1,51 @@
+repos:
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v6.0.0
+  hooks:
+    - id: trailing-whitespace
+    - id: end-of-file-fixer
+      exclude: (.github/workflows/.*|app/data/.*)
+    - id: check-yaml
+    - id: check-added-large-files
+
+- repo: local
+  hooks:
+    - id: sorter
+      name: Sort checker
+      language: python
+      types: [python]
+      entry: uv run ruff check --select I --fix app tests
+
+- repo: local
+  hooks:
+    - id: formatter
+      name: Format checker
+      language: python
+      types: [python]
+      entry: uv run ruff format app tests
+
+- repo: local
+  hooks:
+    - id: linter
+      name: Lint checker
+      language: python
+      types: [python]
+      entry: uv run ruff check --fix app tests
+
+- repo: local
+  hooks:
+    - id: type_checker
+      name: Static type checker
+      language: python
+      types: [python]
+      entry: uv run ty check app tests
+
+- repo: local
+  hooks:
+    - id: pytest
+      name: pytest
+      language: python
+      types: [python]
+      pass_filenames: false
+      always_run: true
+      entry: uv run pytest tests

@@ -1,0 +1,17 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: "{{cookiecutter.project_slug}}"
+  title: "{{cookiecutter.project_name}}"
+  description: "{{cookiecutter.project_description}}"
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - mcp
+    - fastmcp
+    - python
+    - fastapi
+spec:
+  type: service
+  lifecycle: production
+  owner: "{{cookiecutter.owner}}"
