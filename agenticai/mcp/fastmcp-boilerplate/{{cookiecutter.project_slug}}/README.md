@@ -45,7 +45,7 @@ This project was generated from the FastMCP boilerplate and provides a ready-to-
 
 ## Prerequisites
 
-- Python 3.13+
+- Python 3.14+
 - [uv](https://github.com/astral-sh/uv) (recommended) or `pip`
 - Docker (optional)
 
@@ -55,7 +55,7 @@ This project was generated from the FastMCP boilerplate and provides a ready-to-
 
 1. **Install dependencies**:
     ```bash
-    uv venv --python 3.13
+    uv venv --python 3.14
     uv sync
     ```
 

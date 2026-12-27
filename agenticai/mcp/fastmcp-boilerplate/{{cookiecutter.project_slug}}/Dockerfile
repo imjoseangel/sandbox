@@ -1,11 +1,11 @@
-FROM astral/uv:python3.13-trixie-slim AS build
+FROM astral/uv:python3.14-trixie-slim AS build
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 WORKDIR /usr/src/app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 
-FROM python:3.13-slim AS runtime
+FROM python:3.14-slim AS runtime
 ENV PATH="/usr/src/app/.venv/bin:${PATH}"
 ENV PYTHONPATH="/usr/src"
 ENV FASTMCP_STATELESS_HTTP="true"

@@ -48,9 +48,9 @@ def mirror_readme_into_docs():
 
 
 def sync_environment() -> bool:
-    """Create Python 3.13 virtualenv, lock dependencies, and install packages"""
+    """Create Python 3.14 virtualenv, lock dependencies, and install packages"""
     print(">>> Syncing virtual environment and dependencies...")
-    return _run_command("uv sync --python 3.13")
+    return _run_command("uv sync --python 3.14")
 
 
 def clean_up() -> bool:

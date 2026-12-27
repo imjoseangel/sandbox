@@ -9,7 +9,7 @@ With this project you can develop, deploy and execute your MCP servers to collab
 
 ## Features
 
-* Works with python 3.13
+* Works with python 3.14
 * Bootstraps a custom MCP server project within seconds
 * Provides all needed dependencies
 * Provides basic testing functionality including right mockers
@@ -17,7 +17,7 @@ With this project you can develop, deploy and execute your MCP servers to collab
 
 ## Minimum requirements
 
-* A suitable `python` interpreter, preferably 3.13 version
+* A suitable `python` interpreter, preferably 3.14 version
 * A `cookiecutter` command available
 * A `uv` command available
 * A C compiler and python-dev headers
@@ -29,7 +29,7 @@ With this project you can develop, deploy and execute your MCP servers to collab
 Firstly, it is necessary to create the virtual environment and install
 the required packages listed in `pyproject.toml` configuration file.
 ```shell
-uv venv --python 3.13
+uv venv --python 3.14
 uv sync
 ```
 We use pre-commit tool to run a minimum quality code checks in the following manner:

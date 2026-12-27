@@ -9,7 +9,7 @@ maintainers = [
   {name = "Platform Team", email = "platform@example.com"}
 ]
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 dependencies = [
     "cookiecutter>=2.7.1",
 ]
